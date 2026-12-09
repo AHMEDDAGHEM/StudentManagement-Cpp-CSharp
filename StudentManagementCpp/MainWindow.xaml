@@ -1,0 +1,73 @@
+<Window x:Class="StudentManagementUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Student Management System"
+        Width="900" Height="600"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>       <!-- شريط جانبي -->
+            <ColumnDefinition Width="*"/>         <!-- منطقة المحتوى -->
+        </Grid.ColumnDefinitions>
+
+        <!-- الشريط الجانبي -->
+        <StackPanel Background="#FF222831"
+                    Grid.Column="0"
+                    Padding="16">
+            <TextBlock Text="Student Manager"
+                       Foreground="White"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Margin="0,0,0,16"/>
+            <Button Content="Students" Margin="0,4,0,4"/>
+            <Button Content="Courses" Margin="0,4,0,4"/>
+            <Button Content="Registration / Queue" Margin="0,4,0,4"/>
+            <Button Content="Sorting & Searching" Margin="0,4,0,4"/>
+            <Button Content="History" Margin="0,4,0,4"/>
+        </StackPanel>
+
+        <!-- مساحة إدارة الطلاب (واجهة بسيطة) -->
+        <Grid Grid.Column="1" Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- نموذج إدخال طالب -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="ID"/>
+                    <TextBox x:Name="TxtId" Width="80"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="Name"/>
+                    <TextBox x:Name="TxtName" Width="160"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="Major"/>
+                    <TextBox x:Name="TxtMajor" Width="160"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="GPA"/>
+                    <TextBox x:Name="TxtGpa" Width="80"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Bottom">
+                    <Button Content="Add" Click="BtnAdd_Click" Margin="4,0"/>
+                    <Button Content="Update" Click="BtnUpdate_Click" Margin="4,0"/>
+                    <Button Content="Delete" Click="BtnDelete_Click" Margin="4,0"/>
+                    <Button Content="Exists?" Click="BtnExists_Click" Margin="4,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- مكان لاحق لعرض الطلاب (DataGrid أو ListView) -->
+            <Border Grid.Row="1" BorderBrush="#FFCCCCCC" BorderThickness="1">
+                <TextBlock Text="(هنا يمكن لاحقاً إضافة DataGrid لعرض الطلاب)"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Foreground="Gray"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
